@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     tools {
-        maven 'Maven' 
+        maven 'Maven'
         jdk 'JDK'
     }
 
@@ -10,7 +10,7 @@ pipeline {
         stage('Checkout Code') {
             steps {
                 echo 'Cloning repository...'
-                git branch: 'main', url: 'https://github.com/veereswari310807/railway-ticket-booking.git'
+                git branch: 'main', url: 'https://github.com/veereswari310807/Railway-ticket-booking.git'
             }
         }
 
