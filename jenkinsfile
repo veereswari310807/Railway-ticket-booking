@@ -1,0 +1,50 @@
+pipeline {
+    agent any
+
+    tools {
+        maven 'Maven' 
+        jdk 'JDK'
+    }
+
+    stages {
+        stage('Checkout Code') {
+            steps {
+                echo 'Cloning repository...'
+                git branch: 'main', url: 'https://github.com/veereswari310807/railway-ticket-booking.git'
+            }
+        }
+
+        stage('Build with Maven') {
+            steps {
+                dir('railway-app') {
+                    echo 'Building Maven project inside railway-app...'
+                    bat 'mvn clean install'
+                }
+            }
+        }
+
+        stage('Run Tests') {
+            steps {
+                dir('railway-app') {
+                    echo 'Running tests...'
+                    bat 'mvn test'
+                }
+            }
+        }
+
+        stage('Package') {
+            steps {
+                echo 'Packaging successful build...'
+            }
+        }
+    }
+
+    post {
+        success {
+            echo '✅ Build completed successfully!'
+        }
+        failure {
+            echo '❌ Build failed!'
+        }
+    }
+}
